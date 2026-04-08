@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="theme-color" content="#075E54" />
+  <meta name="description" content="Genera un link de WhatsApp sin agregar contactos" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WhatsLink" />
+  <title>WhatsLink</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <svg class="header-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="18" fill="#25D366"/>
+      <path d="M18 7C12.48 7 8 11.48 8 17c0 2.52.93 4.82 2.46 6.58L9 27l3.58-1.4A10.9 10.9 0 0018 27c5.52 0 10-4.48 10-10S23.52 7 18 7z" fill="white"/>
+      <path d="M18 8.5c-4.69 0-8.5 3.81-8.5 8.5 0 1.87.61 3.6 1.63 5.02L10.5 25l3.1-1.01A8.45 8.45 0 0018 25.5c4.69 0 8.5-3.81 8.5-8.5S22.69 8.5 18 8.5z" fill="#25D366"/>
+      <path d="M22.5 19.6c-.2-.1-1.2-.6-1.38-.66-.18-.07-.32-.1-.45.1-.13.2-.52.66-.64.8-.12.13-.23.15-.43.05-1.13-.57-1.87-1.01-2.62-2.29-.2-.34.2-.32.57-1.05.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.62-1.48-.16-.39-.33-.34-.45-.34-.12 0-.25 0-.38 0s-.35.05-.53.25c-.18.2-.7.68-.7 1.66s.71 1.92.81 2.05c.1.13 1.4 2.13 3.39 2.99 1.26.54 1.75.59 2.38.5.38-.06 1.19-.49 1.36-.96.17-.47.17-.87.12-.96-.05-.08-.18-.13-.38-.22z" fill="white"/>
+    </svg>
+    <div>
+      <h1>WhatsLink</h1>
+      <p>Chatea sin agregar contactos</p>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Generator Card -->
+    <div class="card">
+      <h2>Nuevo mensaje</h2>
+
+      <!-- Country dropdown -->
+      <div class="country-wrapper">
+        <label for="country-search">Pais</label>
+        <input
+          type="text"
+          id="country-search"
+          class="country-search"
+          placeholder="Buscar pais..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <div id="country-dropdown" class="country-dropdown"></div>
+      </div>
+
+      <!-- Phone number -->
+      <label style="font-size:0.78rem;color:var(--muted);display:block;margin-bottom:5px;">Numero de telefono</label>
+      <div class="phone-wrapper">
+        <span class="dial-prefix" id="selected-dial-code">+1</span>
+        <input
+          type="tel"
+          id="phone-input"
+          placeholder="Ej: 5551234567"
+          inputmode="numeric"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Optional message -->
+      <div class="message-wrapper" style="margin-top:12px;">
+        <label for="message-input">Mensaje (opcional)</label>
+        <textarea id="message-input" placeholder="Escribe un mensaje predefinido..."></textarea>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="btn-group">
+        <button class="btn btn-primary" id="open-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          Abrir
+        </button>
+        <button class="btn btn-secondary" id="copy-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+          </svg>
+          Copiar link
+        </button>
+      </div>
+    </div>
+
+    <!-- History Card -->
+    <div class="card">
+      <div class="history-header">
+        <h2>Recientes</h2>
+        <button id="clear-history">Limpiar todo</button>
+      </div>
+      <p id="empty-history">Aun no hay numeros recientes</p>
+      <ul id="history-list"></ul>
+    </div>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
